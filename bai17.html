@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 17 - Giỏ hàng đơn giản</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 600px; margin: auto; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: center; }
+        th { background-color: #f4f4f4; }
+        .qty-controls button { width: 30px; height: 30px; font-size: 16px; cursor: pointer; }
+        .qty-input { width: 40px; text-align: center; font-size: 16px; }
+        .total-row { font-weight: bold; font-size: 18px; text-align: right; }
+    </style>
+</head>
+<body>
+
+    <h2>Giỏ Hàng Của Bạn</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Sản phẩm</th>
+                <th>Đơn giá (VNĐ)</th>
+                <th>Số lượng</th>
+                <th>Thành tiền (VNĐ)</th>
+            </tr>
+        </thead>
+        <tbody id="cart-items">
+            <tr class="product-row" data-price="150000">
+                <td>Áo Thun Nam</td>
+                <td class="price">150,000</td>
+                <td class="qty-controls">
+                    <button class="btn-dec">-</button>
+                    <input type="text" class="qty-input" value="1" readonly>
+                    <button class="btn-inc">+</button>
+                </td>
+                <td class="item-total">150,000</td>
+            </tr>
+            <tr class="product-row" data-price="300000">
+                <td>Quần Jeans</td>
+                <td class="price">300,000</td>
+                <td class="qty-controls">
+                    <button class="btn-dec">-</button>
+                    <input type="text" class="qty-input" value="1" readonly>
+                    <button class="btn-inc">+</button>
+                </td>
+                <td class="item-total">300,000</td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="total-row">
+        Tổng hóa đơn: <span id="grand-total">450,000</span> VNĐ
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            function calculateTotal() {
+                let grandTotal = 0;
+                
+                $('.product-row').each(function() {
+                    let price = parseInt($(this).data('price')); // Lấy đơn giá từ data attribute
+                    let qty = parseInt($(this).find('.qty-input').val()); // Lấy số lượng
+                    
+                    let itemTotal = price * qty;
+                    $(this).find('.item-total').text(itemTotal.toLocaleString()); 
+                    
+                    grandTotal += itemTotal;
+                });
+
+                $('#grand-total').text(grandTotal.toLocaleString());
+            }
+
+            $('.btn-inc').click(function() {
+                let inputElement = $(this).siblings('.qty-input');
+                let currentQty = parseInt(inputElement.val());
+                inputElement.val(currentQty + 1);
+                calculateTotal();
+            });
+
+            $('.btn-dec').click(function() {
+                let inputElement = $(this).siblings('.qty-input');
+                let currentQty = parseInt(inputElement.val());
+                if (currentQty > 1) {
+                    inputElement.val(currentQty - 1);
+                    calculateTotal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
